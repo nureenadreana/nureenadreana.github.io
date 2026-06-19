@@ -1,446 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ReBite e-Portfolio | Nureen Adreana</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReBite e-Portfolio | Nureen Adreana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 <style>
-    * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-    scroll-behavior: smooth;
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth}
+:root{
+  --primary:#6F4E9C;
+  --primary-dark:#583783;
+  --accent:#93426B;
+  --bg:#FFF7FF;
+  --card:#F3ECF3;
+  --text:#1D1A20;
 }
+body{background:var(--bg);color:var(--text);line-height:1.6}
 
-/* ================= COLORS ================= */
-:root {
-    --primary: #6F4E9C;
-    --primary-dark: #583783;
-    --secondary: #675879;
-    --accent: #93426B;
-    --bg: #FFF7FF;
-    --card: #F3ECF3;
-    --text: #1D1A20;
-    --white: #ffffff;
-}
+/* NAV */
+nav{position:sticky;top:0;background:var(--primary);padding:15px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,.15);z-index:999}
+.logo{color:white;font-weight:700;font-size:18px}
+nav ul{display:flex;list-style:none;gap:20px}
+nav ul a{color:white;text-decoration:none;font-weight:500;transition:.3s}
+nav ul a:hover{color:#dbb6ff}
 
-/* ================= BODY ================= */
-body {
-    background: var(--bg);
-    color: var(--text);
-}
+/* HERO */
+.hero{padding:100px 10%;text-align:center;background:linear-gradient(135deg,#6F4E9C,#C8A5F8);color:white}
+.hero h1{font-size:3rem}
+.hero p{margin-top:10px;font-size:1rem}
+.hero .btn{margin-top:25px}
 
-/* ================= NAV ================= */
-header {
-    position: sticky;
-    top: 0;
-    z-index: 999;
-    background: var(--primary);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-}
+/* BUTTON */
+.btn{display:inline-block;padding:10px 22px;border-radius:10px;background:var(--primary);color:white;text-decoration:none;font-weight:600;transition:.3s}
+.btn:hover{background:var(--accent);transform:translateY(-3px)}
 
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 30px;
-}
+/* SECTION */
+section{padding:60px 8%}
+h2.title{font-size:1.5rem;margin-bottom:20px;border-left:5px solid var(--primary);padding-left:10px;color:var(--primary-dark)}
 
-.logo {
-    color: white;
-    font-weight: 700;
-    font-size: 18px;
-}
+/* CARD */
+.card{background:var(--card);padding:25px;border-radius:15px;box-shadow:0 6px 15px rgba(0,0,0,.08)}
+.card h3{color:var(--primary);margin-bottom:8px}
+.card hr{border:none;height:1px;background:#ddd;margin:15px 0}
+.card ul{padding-left:20px}
+.card li{margin:10px 0}
+.card li::marker{color:var(--primary)}
 
-nav ul {
-    display: flex;
-    list-style: none;
-}
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 
-nav ul li {
-    margin-left: 20px;
-}
+/* LAB CARD */
+.lab-card{background:white;border-radius:18px;padding:20px;box-shadow:0 8px 25px rgba(0,0,0,.08);transition:.3s}
+.lab-card:hover{transform:translateY(-5px)}
+.lab-card h3{color:var(--primary)}
+.lab-card h4{color:var(--accent);margin:12px 0 5px}
+.lab-card p{font-size:14px}
+.lab-card iframe{width:100%;height:180px;border:none;border-radius:10px;margin-top:10px}
 
-nav ul li a {
-    color: white;
-    text-decoration: none;
-    font-weight: 500;
-    transition: 0.3s;
-}
+/* PROJECT */
+.project{background:var(--card);border-radius:20px;padding:30px;box-shadow:0 10px 25px rgba(0,0,0,.08)}
+.project h3{color:var(--primary);font-size:1.6rem}
+.project h4{color:var(--accent);margin:16px 0 6px}
+.project-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
 
-nav ul li a:hover {
-    color: var(--accent);
-}
+/* FEATURE GRID */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px;margin-top:15px}
+.feature-grid div{background:white;padding:16px;border-radius:12px;border:1px solid #eee;box-shadow:0 4px 12px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:6px;transition:.3s}
+.feature-grid div:hover{transform:translateY(-4px)}
+.feature-grid small{font-size:11px;opacity:.85;line-height:1.4}
 
-nav ul li a.active {
-    color: var(--accent);
-    font-weight: 700;
-    border-bottom: 2px solid var(--accent);
-    padding-bottom: 3px;
-}
+/* TIMELINE */
+.timeline{border-left:4px solid var(--primary);padding-left:20px}
+.timeline div{margin-bottom:15px;position:relative}
+.timeline div::before{content:"";width:10px;height:10px;background:var(--accent);position:absolute;left:-26px;top:6px;border-radius:50%}
 
-.hidden {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: all 0.6s ease;
-}
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{background:var(--primary);color:white;padding:8px 14px;border-radius:20px;font-size:13px}
 
-.show {
-    opacity: 1;
-    transform: translateY(0);
-}
-/* ================= HERO ================= */
-.hero{
-    text-align:center;
-    padding:120px 10%;
-    background:linear-gradient(135deg,#6F4E9C,#C8A5F8);
-    color:white;
-}
+/* BACK TO TOP */
+#topBtn{position:fixed;bottom:20px;right:20px;padding:12px 14px;border:none;border-radius:50%;background:var(--primary);color:white;cursor:pointer;display:none;z-index:999}
 
-.hero h1{
-    font-size:60px;
-}
+/* FOOTER */
+footer{background:#5C3D8B;color:white;padding:30px;text-align:center}
+footer p{margin:4px}
 
-.hero h2{
-    margin-top:15px;
-    font-weight:400;
-}
+/* SCROLL ANIMATION */
+.hidden{opacity:0;transform:translateY(20px);transition:all .6s ease}
+.show{opacity:1;transform:translateY(0)}
 
-.hero p{
-    margin-top:15px;
-    font-size:18px;
-}
-
-/* ================= BUTTON ================= */
-.btn{
-    display:inline-block;
-    padding:12px 24px;
-    border-radius:10px;
-    background:var(--primary);
-    color:white;
-    text-decoration:none;
-    font-weight:600;
-    transition:.3s;
-}
-
-.btn:hover{
-    background:var(--accent);
-    transform:translateY(-3px);
-}
-
-/* ================= SECTIONS ================= */
-section{
-    padding:70px 10%;
-}
-
-section:not(.hero){
-    margin:35px auto;
-}
-
-.title {
-    font-size: 26px;
-    margin-bottom: 20px;
-    border-left: 5px solid var(--primary);
-    padding-left: 10px;
-}
-
-/* ================= CARD ================= */
-.card {
-    background: var(--card);
-    padding: 20px;
-    border-radius: 15px;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
-}
-
-.card h3{
-    color: var(--primary);
-    margin-bottom:5px;
-}
-
-.card hr{
-    border:none;
-    height:1px;
-    background:#ddd;
-}
-
-.card ul{
-    padding-left:20px;
-}
-
-.card li{
-    margin:12px 0;
-}
-
-.card li::marker{
-    color:var(--primary);
-}
-
-
-/* ================= PROFILE ================= */
-.profile{
-    display:flex;
-    justify-content:left;
-}
-
-.profile div{
-    max-width:700px;
-}
-
-.profile h2{
-    color:var(--primary-dark);
-}
-
-.profile p{
-    margin:6px 0;
-}
-
-/* ================= CHIPS ================= */
-.chips{
-    display:flex;
-    flex-wrap:wrap;
-    gap:15px;
-}
-
-.chips span{
-    background: var(--primary);
-    color: white;
-    padding: 8px 12px;
-    border-radius: 20px;
-    font-size: 14px;
-}
-
-/* ================= GRID LABS ================= */
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
-
-.lab-card{
-    background:white;
-    border-radius:18px;
-    padding:20px;
-    box-shadow:0 10px 25px rgba(0,0,0,.08);
-    transition:.3s;
-}
-
-.lab-card:hover{
-    transform:translateY(-8px);
-}
-
-.lab-card h3{
-    color:var(--primary);
-}
-
-.lab-card h4{
-    color:var(--accent);
-}
-
-.lab-card p {
-    margin-top: 8px;
-    font-size: 14px;
-    line-height: 1.4;
-}
-
-.video-box {
-    width: 100%;
-    margin-top: 10px;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.12);
-}
-
-.video-box iframe {
-    width: 100%;
-    height: 180px; /* IMPORTANT: keep all same size */
-    border: none;
-}
-
-.lab-card:hover {
-    transform: translateY(-5px);
-}
-
-
-/* ================= PROJECT ================= */
-.project{
-    background: var(--card);
-    border-radius:20px;
-    padding:30px;
-    box-shadow:0 10px 25px rgba(0,0,0,.08);
-    display:flex;
-    flex-direction:column;
-    gap:18px;
-}
-
-.project h3{
-    color:var(--primary);
-    font-size:28px;
-}
-
-.project h4{
-    margin-top:10px;
-    color:var(--accent);
-}
-
-.project-buttons{
-    display:flex;
-    gap:15px;
-    flex-wrap:wrap;
-    margin-top:20px;
-}
-
-.feature-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-    gap:15px;
-    margin-top:20px;
-}
-
-
-.feature-grid div {
-    background: white;
-    color: var(--text);
-    padding: 18px;
-    border-radius: 15px;
-    transition: .3s;
-    border: 1px solid #eee;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-
-    display: flex;
-    flex-direction: column;   /* 👈 THIS is the key */
-    gap: 6px;
-}
-
-.feature-grid div:hover{
-    transform:translateY(-5px);
-}
-
-.feature-grid small {
-    font-size: 11px;
-    opacity: 0.9;
-    line-height: 1.3;
-}
-
-/* ================= TIMELINE ================= */
-.timeline {
-    border-left: 3px solid var(--primary);
-    padding-left: 20px;
-}
-
-.timeline div {
-    margin-bottom: 15px;
-    position: relative;
-}
-
-.timeline div::before {
-    content: "";
-    width: 10px;
-    height: 10px;
-    background: var(--accent);
-    position: absolute;
-    left: -26px;
-    top: 5px;
-    border-radius: 50%;
-}
-
-/* ================= TOP BUTTON ================= */
-#topBtn {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    padding: 12px 15px;
-    border: none;
-    border-radius: 50%;
-    background: var(--primary);
-    color: white;
-    cursor: pointer;
-    display: none;
-}
-
-/* ================= FOOTER ================= */
-footer{
-    background:#5C3D8B;
-    color:white;
-    padding:35px;
-    text-align:center;
-    margin-top:60px;
-}
-
-footer p{
-    margin:5px;
-}
-
-h3{
-    margin-bottom:10px;
-}
-
-h4{
-    margin-top:20px;
-    margin-bottom:10px;
-}
-
-p{
-    line-height:1.8;
-}
-
-/* ================= RESPONSIVE ================= */
+/* RESPONSIVE */
 @media(max-width:768px){
-
-nav{
-    flex-direction:column;
-    gap:15px;
-}
-
-nav ul{
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:10px;
-}
-
-.hero h1{
-    font-size:42px;
-}
-
-.hero{
-    padding:80px 30px;
-}
-
-.project{
-    padding:20px;
-}
-
+  nav{flex-direction:column;gap:12px}
+  nav ul{flex-wrap:wrap;justify-content:center}
+  .hero h1{font-size:2rem}
+  .hero{padding:80px 25px}
+  .project{padding:20px}
 }
 </style>
+</head>
+<body>
 
-    <body>
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="bi bi-arrow-up"></i>
+</button>
 
-    <button id="topBtn">
-        <i class="bi bi-arrow-up"></i>
-    </button>
-
-    <!-- ================= HEADER ================= -->
-
-    <header>
-
-    <nav>
-
-    <div class="logo">
-    🍱 ReBite
-    </div>
-
-    <ul>
-
+<!-- NAV -->
+<nav>
+  <div class="logo">🍱 ReBite</div>
+  <ul>
     <li><a href="#home">Home</a></li>
     <li><a href="#about">Profile</a></li>
     <li><a href="#labs">Labs</a></li>
@@ -449,440 +119,199 @@ nav ul{
     <li><a href="#reflection">Reflection</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#resources">Resources</a></li>
-    
+  </ul>
+</nav>
 
-    </ul>
-
-    </nav>
-
-    </header>
-
-    <!-- ================= HERO ================= -->
-
-    <section id="home" class="hero">
-
-    <div class="hero-left">
-
-        <h1>🍱 ReBite</h1>
-
-        <h2>Mobile Programming e-Portfolio</h2>
-
-        <p>
-            TK2323 / TM2213 Mobile Programming
-        </p>
-
-        <p style="margin-top:15px;">
-            SDG 2 • Zero Hunger
-        </p>
-
-        <a href="#project2" class="btn">
-            Explore Project 2
-        </a>
-
-    </div>
-
+<!-- HERO -->
+<section class="hero" id="home">
+  <h1>🍱 ReBite</h1>
+  <h2 style="font-weight:400;margin-top:8px">Mobile Programming e-Portfolio</h2>
+  <p>TK2323 / TM2213 Mobile Programming</p>
+  <p>SDG 2 • Zero Hunger</p>
+  <a href="#project2" class="btn" style="margin-top:25px">Explore Project 2</a>
 </section>
 
-    <!-- ================= ABOUT ================= -->
-
-    <section id="about">
-
-    <h2 class="title">
-    👤 Student Profile
-    </h2>
-
-    <div class="card">
-
-    <div class="profile">
-
-    <div>
-
-    <h2>
-    NUREEN ADREANA BINTI MOHD KHAIRI
-    </h2>
-
+<!-- PROFILE -->
+<section id="about">
+  <h2 class="title">👤 Student Profile</h2>
+  <div class="card">
+    <h3>NUREEN ADREANA BINTI MOHD KHAIRI</h3>
     <br>
-
-    <p><strong>Matric No :</strong> A213743</p>
-
-    <p><strong>Programme :</strong> Bachelor of Information Technology (Hons.)</p>
-
-    <p><strong>Course :</strong> TK2323 / TM2213 Mobile Programming</p>
-
-    <p><strong>Lecturer :</strong> Dr. Rimaniza</p>
-
-    <p><strong>University :</strong> Universiti Kebangsaan Malaysia</p>
-
-    <p><strong>Chosen SDG :</strong> SDG 2 — Zero Hunger</p>
-
-    </div>
-
-    </div>
-
-    <br>
-
+    <p><strong>Matric No:</strong> A213743</p>
+    <p><strong>Programme:</strong> Bachelor of Information Technology (Hons.)</p>
+    <p><strong>Course:</strong> TK2323 / TM2213 Mobile Programming</p>
+    <p><strong>Lecturer:</strong> Dr. Rimaniza</p>
+    <p><strong>University:</strong> Universiti Kebangsaan Malaysia</p>
+    <p><strong>Chosen SDG:</strong> SDG 2 — Zero Hunger</p>
     <hr>
-
-    <br>
-
     <h3>Introduction</h3>
-
     <br>
-
-    <p>
-        I am Nureen Adreana Binti Mohd Khairi, a Bachelor of Information Technology student at Universiti Kebangsaan Malaysia.
-        Throughout this Mobile Programming course, I learned how to build Android applications using Kotlin and Jetpack Compose, beginning with simple user interfaces and progressing to complete mobile applications integrated with local databases, cloud services, REST APIs, and device sensors.
-        For this project, I selected SDG 2: Zero Hunger because technology can help reduce food waste while connecting food providers with communities in need through a digital platform.
-    </p>
-
+    <p>I am Nureen Adreana Binti Mohd Khairi, a Bachelor of Information Technology student at Universiti Kebangsaan Malaysia. Throughout this Mobile Programming course, I learned how to build Android applications using Kotlin and Jetpack Compose, beginning with simple user interfaces and progressing to complete mobile applications integrated with local databases, cloud services, REST APIs, and device sensors. For this project, I selected SDG 2: Zero Hunger because technology can help reduce food waste while connecting food providers with communities in need through a digital platform.</p>
     <br>
-
     <h3>SDG Statement</h3>
-
     <br>
-
-    <p>
-
-    I selected <strong>Sustainable Development Goal 2 (Zero Hunger)</strong> because technology can play an important role in reducing food waste, improving food accessibility, and connecting communities with surplus food through digital solutions.
-
-    </p>
-
-    </div>
-
-    </section>
-
-
-    <!-- ================= LABS ================= -->
-
-    <section id="labs">
-
-        <h2 class="title">📚 Laboratory Activities</h2>
-
-        <div class="grid">
-
-            <div class="lab-card">
-
-                <h3>Lab 1</h3>
-                <p>User Interface Development using Jetpack Compose.</p>
-
-                <div class="video-box">
-                    <iframe src="https://www.youtube.com/embed/piboe4C2arg"
-                        allowfullscreen></iframe>
-                </div>
-                <h4 style="margin-top:15px;">Reflection</h4>
-                <p>
-                    This lab introduced me to Jetpack Compose and declarative UI development. I learned how composables simplify interface creation compared to XML layouts.
-                </p>
-
-            </div>
-            
-
-            <div class="lab-card">
-
-                <h3>Lab 2</h3>
-
-                <p>User Interaction & State Management.</p>
-
-                <div class="video-box">
-                    <iframe src="https://www.youtube.com/embed/_I-jOBq-Ink"
-                        allowfullscreen></iframe>
-                </div>
-                <h4 style="margin-top:15px;">Reflection</h4>
-                <p>
-                    I learned how to manage user interaction using State and remember(). This helped me understand how Compose updates the UI automatically.
-                 </p>
-
-            </div>
-
-            <div class="lab-card">
-
-                <h3>Lab 3</h3>
-
-                <p>Material Design Components.</p>
-
-                <div class="video-box">
-                    <iframe src="https://www.youtube.com/embed/6P6vuxxlHB4"
-                        allowfullscreen></iframe>
-                </div>
-                <h4 style="margin-top:15px;">Reflection</h4>
-                <p>
-                    Material Design 3 improved the application's consistency and user experience. I also learned how to apply themes and reusable components.
-                </p>
-
-            </div>
-
-            <div class="lab-card">
-
-                <h3>Lab 4</h3>
-
-                <p>Navigation using Navigation Compose.</p>
-
-                <div class="video-box">
-                    <iframe src="https://www.youtube.com/embed/Updxaa7ISXY"
-                        allowfullscreen></iframe>
-                </div>
-                <h4 style="margin-top:15px;">Reflection</h4>
-                <p>
-                    Navigation Compose allowed me to connect multiple screens while passing data between destinations. This lab prepared me for Project 1.
-                </p>
-
-            </div>
-
-            <div class="lab-card">
-
-                <h3>Lab 5</h3>
-
-                <p>Room Database Integration.</p>
-
-                <div class="video-box">
-                    <iframe src="https://www.youtube.com/embed/RlyoZJcVlpA"
-                        allowfullscreen></iframe>
-                </div>
-                <h4 style="margin-top:15px;">Reflection</h4>
-                <p>
-                    Room Database introduced persistent local storage. I learned how Entity, DAO and Database classes work together for CRUD operations.
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ================= PROJECT 1 ================= -->
-
-    <section id="project1">
-
-<h2 class="title">🚀 Project 1</h2>
-
-<div class="project">
-
-    <div>
-
-        <h3>ReBite - Food Sharing Mobile Application</h3>
-
-            <h4>Problem Statement</h4>
-
-            <p>
-
-            Many edible food items are wasted every day while some communities still struggle to obtain sufficient food. Existing donation platforms are often fragmented and difficult to access through mobile devices.
-
-            </p>
-
-            <h4>Working Features</h4>
-
-            <ul>
-
-            <li>Browse Available Foods</li>
-
-            <li>Search Nearby Food Donations</li>
-
-            <li>Provider Information</li>
-
-            <li>Material Design 3</li>
-
-            <li>Navigation Compose</li>
-
-            </ul>
-
-            <h4>Lessons Learned</h4>
-
-            <p>
-
-            Project 1 strengthened my understanding of Android architecture, Navigation Compose and responsive UI development. It also demonstrated how mobile applications can contribute towards SDG 2.
-
-            </p>
-
-            <div class="project-buttons">
-
-                <a class="btn"
-                href="...">
-                Project Video
-                </a>
-
-                <a class="btn"
-                href="...">
-                GitHub Repository
-                </a>
-
-                </div>
-
-    </div>
-
-</div>
-
+    <p>I selected <strong>Sustainable Development Goal 2 (Zero Hunger)</strong> because technology can play an important role in reducing food waste, improving food accessibility, and connecting communities with surplus food through digital solutions.</p>
+  </div>
 </section>
 
+<!-- LABS -->
+<section id="labs">
+  <h2 class="title">📚 Laboratory Activities</h2>
+  <div class="grid">
 
-    <!-- ================= PROJECT 2 ================= -->
-    <section id="project2">
+    <div class="lab-card">
+      <h3>Lab 1</h3>
+      <p>User Interface Development using Jetpack Compose.</p>
+      <iframe src="https://www.youtube.com/embed/piboe4C2arg" allowfullscreen></iframe>
+      <h4>Reflection</h4>
+      <p>This lab introduced me to Jetpack Compose and declarative UI development. I learned how composables simplify interface creation compared to XML layouts.</p>
+    </div>
 
-    <h2 class="title">🚀 Project 2</h2>
+    <div class="lab-card">
+      <h3>Lab 2</h3>
+      <p>User Interaction & State Management.</p>
+      <iframe src="https://www.youtube.com/embed/_I-jOBq-Ink" allowfullscreen></iframe>
+      <h4>Reflection</h4>
+      <p>I learned how to manage user interaction using State and remember(). This helped me understand how Compose updates the UI automatically.</p>
+    </div>
 
-    <div class="project">
+    <div class="lab-card">
+      <h3>Lab 3</h3>
+      <p>Material Design Components.</p>
+      <iframe src="https://www.youtube.com/embed/6P6vuxxlHB4" allowfullscreen></iframe>
+      <h4>Reflection</h4>
+      <p>Material Design 3 improved the application's consistency and user experience. I also learned how to apply themes and reusable components.</p>
+    </div>
 
-        <div>
+    <div class="lab-card">
+      <h3>Lab 4</h3>
+      <p>Navigation using Navigation Compose.</p>
+      <iframe src="https://www.youtube.com/embed/Updxaa7ISXY" allowfullscreen></iframe>
+      <h4>Reflection</h4>
+      <p>Navigation Compose allowed me to connect multiple screens while passing data between destinations. This lab prepared me for Project 1.</p>
+    </div>
 
-            <h3>ReBite Advanced Mobile Application</h3>
+    <div class="lab-card">
+      <h3>Lab 5</h3>
+      <p>Room Database Integration.</p>
+      <iframe src="https://www.youtube.com/embed/RlyoZJcVlpA" allowfullscreen></iframe>
+      <h4>Reflection</h4>
+      <p>Room Database introduced persistent local storage. I learned how Entity, DAO and Database classes work together for CRUD operations.</p>
+    </div>
 
+  </div>
+</section>
+
+<!-- PROJECT 1 -->
+<section id="project1">
+  <h2 class="title">🚀 Project 1</h2>
+  <div class="project">
+    <h3>ReBite — Food Sharing Mobile Application</h3>
     <h4>Problem Statement</h4>
-    <p> 
-        Project 2 enhances ReBite by integrating persistent storage, cloud synchronization, external APIs and hardware sensors. These technologies provide a more realistic Android application that supports food donation management.
-    </p>
+    <p>Many edible food items are wasted every day while some communities still struggle to obtain sufficient food. Existing donation platforms are often fragmented and difficult to access through mobile devices.</p>
+    <h4>Working Features</h4>
+    <ul style="padding-left:20px">
+      <li>Browse Available Foods</li>
+      <li>Search Nearby Food Donations</li>
+      <li>Provider Information</li>
+      <li>Material Design 3</li>
+      <li>Navigation Compose</li>
+    </ul>
+    <h4>Lessons Learned</h4>
+    <p>Project 1 strengthened my understanding of Android architecture, Navigation Compose and responsive UI development. It also demonstrated how mobile applications can contribute towards SDG 2.</p>
+    <div class="project-buttons">
+      <a class="btn" href="https://youtu.be/-c24FTXp55k" target="_blank">Project Video</a>
+      <a class="btn" href="https://github.com/nureenadreana/A213743_NureenAdreana_DrRimaniza_Project1">GitHub Repository</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT 2 -->
+<section id="project2">
+  <h2 class="title">🚀 Project 2</h2>
+  <div class="project">
+    <h3>ReBite — Advanced Mobile Application</h3>
+    <h4>Problem Statement</h4>
+    <p>Project 2 enhances ReBite by integrating persistent storage, cloud synchronization, external APIs and hardware sensors to support a more realistic food donation management system.</p>
 
     <div class="feature-grid">
-
-    <div>
-    🗄 Room Database
-    <small>Stores food donation records locally.</small>
-    </div>
-
-    <div>
-    ☁ Firebase Firestore
-    <small>Cloud synchronization between users.</small>
-    </div>
-
-    <div>
-    🌐 REST API
-    <small>Retrieves real-time food information.</small>
-    </div>
-
-    <div>
-    📍 GPS
-    <small>Displays nearby food donation locations.</small>
-    </div>
-
-    <div>
-    📱 Multiple Screens
-    <small>Complete Android application workflow.</small>
-    </div>
-
+      <div>🗄 Room Database<small>Stores food donation records locally.</small></div>
+      <div>☁ Firebase Firestore<small>Cloud synchronization between users.</small></div>
+      <div>🌐 REST API<small>Retrieves real-time food information.</small></div>
+      <div>📍 GPS<small>Displays nearby food donation locations.</small></div>
+      <div>📱 Multiple Screens<small>Complete Android application workflow.</small></div>
     </div>
 
     <h4>Lessons Learned</h4>
-
-    <p>
-
-    Project 2 helped me understand how modern Android applications combine local databases, cloud computing, APIs and hardware sensors into one integrated solution. I also gained experience solving real-world debugging and data synchronization challenges.
-
-    </p>
+    <p>Project 2 helped me understand how modern Android applications combine local databases, cloud computing, APIs and hardware sensors into one integrated solution. I also gained experience solving real-world debugging and data synchronization challenges.</p>
     <div class="project-buttons">
-
-        <a class="btn"
-        href="...">
-        Project Video
-        </a>
-
-        <a class="btn"
-        href="...">
-        GitHub Repository
-        </a>
-
+      <a class="btn" href="https://youtu.be/0DMcO6g58yI" target="_blank">Project Video</a>
+      <a class="btn" href="https://github.com/nureenadreana/A213743_NureenAdreana_DrRimaniza_Project2">GitHub Repository</a>
     </div>
-
-    </div>
-
-</div>
-
+  </div>
 </section>
 
-    <!-- ================= REFLECTION ================= -->
+<!-- REFLECTION -->
+<section id="reflection">
+  <h2 class="title">📈 Reflection & Learning Journey</h2>
+  <div class="timeline">
+    <div><strong>Lab 1:</strong> Started with Jetpack Compose UI fundamentals.</div>
+    <div><strong>Lab 2:</strong> Learned interaction and state management.</div>
+    <div><strong>Lab 3:</strong> Applied Material Design 3 principles.</div>
+    <div><strong>Lab 4:</strong> Built multi-screen navigation applications.</div>
+    <div><strong>Lab 5:</strong> Implemented Room Database for persistent storage.</div>
+    <div><strong>Projects:</strong> Integrated Firebase, REST APIs, GPS and full Android app architecture.</div>
+  </div>
+  <br>
+  <div class="card">
+    <p>Beginning with Lab 1, I learned the fundamentals of Jetpack Compose and gradually progressed through user interaction, Material Design, navigation and Room Database development. Each lab built upon the previous one and prepared me for developing complete Android applications.</p>
+    <br>
+    <p>Project 1 allowed me to transform classroom concepts into a real SDG-based application, while Project 2 expanded my knowledge by integrating Firebase, REST APIs, GPS and Camera features. Most importantly, ReBite demonstrated how mobile technology can contribute towards SDG 2 by reducing food waste and connecting communities through digital innovation.</p>
+  </div>
+</section>
 
-    <section id="reflection">
-
-        <h2 class="title">📈 Reflection & Learning Journey</h2>
-
-<div class="card">
-
-<p>
-
-Beginning with Lab 1, I learned the fundamentals of Jetpack Compose and gradually progressed through user interaction, Material Design, navigation and Room Database development. Each laboratory exercise built upon the previous one and prepared me for developing complete Android applications.
-
-</p>
-
-<br>
-
-<p>
-
-Project 1 allowed me to transform classroom concepts into a real SDG-based application, while Project 2 expanded my knowledge by integrating Firebase, REST APIs, GPS and Camera features. These experiences significantly improved my problem-solving skills and confidence in Android development.
-
-</p>
-
-<br>
-
-<p>
-
-Most importantly, ReBite demonstrated how mobile technology can contribute towards Sustainable Development Goal 2 by reducing food waste and connecting communities through digital innovation.
-
-</p>
-
-</div>
-    </section>
-    
-    <!-- ================= SKILLS ================= -->
-
+<!-- SKILLS -->
 <section id="skills">
-
-    <h2 class="title">💜 Skills & Tech Stack</h2>
-
-    <div class="chips">
-
-        <span>Kotlin</span>
-        <span>Jetpack Compose</span>
-        <span>Material Design 3</span>
-        <span>Navigation Compose</span>
-        <span>Room Database</span>
-        <span>Firebase Firestore</span>
-        <span>REST API</span>
-        <span>Camera</span>
-        <span>GPS Location</span>
-        <span>Git & GitHub</span>
-        <span>Android Studio</span>
-        <span>MVVM Architecture</span>
-
-    </div>
-
+  <h2 class="title">💜 Skills & Tech Stack</h2>
+  <div class="chips">
+    <span>Kotlin</span>
+    <span>Jetpack Compose</span>
+    <span>Material Design 3</span>
+    <span>Navigation Compose</span>
+    <span>Room Database</span>
+    <span>Firebase Firestore</span>
+    <span>REST API</span>
+    <span>Camera</span>
+    <span>GPS Location</span>
+    <span>Git & GitHub</span>
+    <span>Android Studio</span>
+    <span>MVVM Architecture</span>
+  </div>
 </section>
-    <!-- ================= RESOURCES ================= -->
 
-    <section id="resources">
-
-<h2 class="title">📚 Resources & References</h2>
-
-<div class="card">
-    
+<!-- RESOURCES -->
+<section id="resources">
+  <h2 class="title">📚 Resources & References</h2>
+  <div class="card">
     <ul>
-        <li>Android Developers Documentation</li>
-        <li>Jetpack Compose Documentation</li>
-        <li>Firebase Firestore Documentation</li>
-        <li>Room Database Documentation</li>
-        <li>Google Maps Platform</li>
-        <li>WGER API</li>
-        <li>GitHub</li>
-        <li>YouTube</li>
-        <li>OpenAI ChatGPT (used for code guidance and documentation assistance)</li>
+      <li>Android Developers Documentation</li>
+      <li>Jetpack Compose Documentation</li>
+      <li>Firebase Firestore Documentation</li>
+      <li>Room Database Documentation</li>
+      <li>Google Maps Platform</li>
+      <li>WGER API</li>
+      <li>GitHub</li>
+      <li>YouTube</li>
+      <li>OpenAI ChatGPT (used for code guidance and documentation assistance)</li>
     </ul>
-
-</div>
-
+  </div>
 </section>
 
 <footer>
-
-<p>
-Developed by Nureen Adreana Binti Mohd Khairi
-</p>
-
-<p>
-Matric No: A213743
-</p>
-
-<p>
-© 2026 Mobile Programming e-Portfolio
-</p>
-
+  <p>Developed by Nureen Adreana Binti Mohd Khairi</p>
+  <p>Matric No: A213743</p>
+  <p>© 2026 Mobile Programming e-Portfolio</p>
 </footer>
 
 </body>
-
 </html>
